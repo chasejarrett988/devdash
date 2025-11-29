@@ -1,16 +1,27 @@
-*.mo
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
 .DS_Store
-.eslintcache
-.idea/
-*.iml
-.python-version
-/*.tgz
-/.env
-/node_modules/
-/res/bower_components/
-/res/build/
-/res/test_out/
-/rethinkdb_data/
-/temp/
-/tmp/
-package-lock.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vite
+.vite
