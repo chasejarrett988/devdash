@@ -39,6 +39,106 @@ Let's be real about what's NOT here (yet):
 - **No testing setup** - Well, Vitest is in package.json, but there are exactly zero tests written. Oops.
 - **No deployment config** - No Vercel settings, no Netlify redirects, no Docker. Ship it however you want.
 
+## Real Real Talk: What's Actually In This Repo
+
+Okay, plot twist. Remember how I said this is just a Vite + React starter? That's... partially true.
+
+This repo was forked from **OpenSTF** (Smartphone Test Farm), and all that infrastructure is **still here**. The React app you see is just the new frontend living on top of a full-blown Android device farm backend. Let me break down what's actually hiding in the `lib/` and `res/` directories:
+
+### The Device Farm That Still Exists
+
+Buried in this codebase is a complete **remote Android device control system**. Not a toy, not a demo - the real deal:
+
+**Device Control Capabilities:**
+- **Real-time screen streaming** - See device screens in your browser (uses minicap)
+- **Remote touch/gesture control** - Click and swipe from anywhere (uses minitouch)
+- **Shell access** - Run adb shell commands remotely
+- **APK installation** - Drag & drop apps to install
+- **Logcat viewer** - Live device logs in real-time
+- **File system browser** - Browse and manage device files
+- **Port forwarding** - Reverse port forwarding to devices
+- **Screenshot capture** - Grab screenshots programmatically
+- **VNC support** - Alternative remote control method
+- **Clipboard sync** - Share clipboard between browser and device
+- **Account management** - Add/remove Google accounts remotely
+- **Device settings** - Control WiFi, ringer, SD card access
+- **Reboot** - Remote device restart
+
+**Backend Architecture:**
+- Microservices communicating via **ZeroMQ** and **Protocol Buffers**
+- **REST API** server (`/api/v1/*` endpoints)
+- **WebSocket** server for real-time events
+- **RethinkDB** for data storage
+- **Multi-device support** - Manage dozens or hundreds of devices
+- **Authentication** - Supports mock, LDAP, OAuth2, SAML2, OpenID
+- **Group/booking system** - Reserve devices for specific users/teams
+
+**What's Required to Actually Run It:**
+- RethinkDB database (you'll need to set this up)
+- ADB (Android Debug Bridge) installed
+- ZeroMQ libraries
+- Protocol Buffers
+- GraphicsMagick (for image processing)
+- Physical Android devices connected via USB
+- A bit of patience and the deployment docs
+
+**The Original UI:**
+There's still a complete **Angular 1.x web interface** in `/res/app` that talks to all this backend stuff. It's old, but it works.
+
+### What the New React App Does (And Doesn't Do)
+
+The modern Vite + React app I built (`/src`):
+- ✅ Runs independently as a clean starter
+- ✅ Has that cool WebUSB demo
+- ❌ **Doesn't talk to the STF backend at all (yet)**
+- ❌ Can't control devices (yet)
+- ❌ Doesn't connect to the API (yet)
+
+**They're two separate worlds right now.** Think of it like buying a house with a massive workshop in the basement that you haven't explored yet.
+
+### So What Can You Actually Do With This?
+
+**Path 1: Ignore the device farm entirely**
+- Delete `lib/`, `res/`, `bin/` if you want
+- Use this as a pure React starter
+- Pretend the backend never existed
+- Live your best minimal life
+
+**Path 2: Embrace the device farm**
+- Set up RethinkDB and the dependencies
+- Run `node bin/stf local` to start the backend
+- Access the old Angular UI at `http://localhost:7100`
+- Control your Android devices like it's 2016
+- Marvel at the fact this actually works
+
+**Path 3: Build the bridge (the interesting one)**
+- Connect the new React app to the STF API
+- Build a modern UI for device control
+- Replace Angular with React components that actually make sense
+- Create the device farm dashboard you actually want to use
+- Make something genuinely useful
+
+### The Elephant in the Room
+
+The STF backend is **not trivial to set up**. You'll need:
+- A server (or local machine) running RethinkDB
+- USB hubs and actual Android devices
+- Network configuration for distributed setups
+- Time to read the deployment docs in `/doc`
+- Probably some Docker knowledge
+- A reason to actually need remote device control
+
+Is it worth it? Depends. If you need to:
+- Test apps on multiple real devices
+- Share devices across a team
+- Debug issues remotely
+- Run automated tests on physical hardware
+- Build a device lab for QA
+
+Then yeah, this is basically a goldmine you just inherited.
+
+If you just wanted a React starter? Congrats, you got way more than you bargained for.
+
 ## What You Can Add To Make It Actually Useful
 
 Here's the fun part - this is your canvas. Some ideas:
@@ -105,17 +205,42 @@ npm test         # Run Vitest (spoiler: no tests exist)
 
 ## Project Structure
 
+**The New React Frontend:**
 ```
 devdash/
-├── src/
-│   ├── App.jsx       # Your main component
-│   ├── App.css       # Styles for App
+├── src/              # Modern React app (what you see)
+│   ├── App.jsx       # Main component
+│   ├── App.css       # Styles
+│   ├── UsbDemo.jsx   # WebUSB demo component
 │   ├── main.jsx      # React entry point
 │   └── index.css     # Global styles
-├── public/           # Static files (put your images here)
+├── public/           # Static files
 ├── index.html        # HTML template
-├── vite.config.js    # Vite config (already done)
-└── package.json      # Dependencies and scripts
+├── vite.config.js    # Vite configuration
+└── package.json      # Modern dependencies
+```
+
+**The Device Farm Backend (inherited from OpenSTF):**
+```
+devdash/
+├── bin/              # Executables
+│   └── stf           # Main CLI entry point
+├── lib/              # Backend Node.js code
+│   ├── cli/          # CLI commands (local, provider, api, etc.)
+│   ├── units/        # Microservices
+│   │   ├── device/   # Device control plugins
+│   │   ├── provider/ # Device provider service
+│   │   ├── api/      # REST API server
+│   │   ├── app/      # Web app server
+│   │   ├── auth/     # Authentication
+│   │   └── ...       # 10+ other services
+│   ├── db/           # Database migrations and models
+│   └── util/         # Shared utilities
+├── res/              # Original Angular 1.x frontend
+│   ├── app/          # Angular components and controllers
+│   ├── auth/         # Auth UI
+│   └── common/       # Shared frontend resources
+└── doc/              # Deployment and API documentation
 ```
 
 ## Contributing
