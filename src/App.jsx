@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import UsbDemo from './UsbDemo'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -9,6 +10,8 @@ function App() {
       <div className="container">
         <h1>DevDash</h1>
         <p className="subtitle">A modern developer dashboard built with Vite + React</p>
+
+        <UsbDemo />
 
         <div className="card">
           <button onClick={() => setCount((count) => count + 1)}>

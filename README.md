@@ -9,10 +9,22 @@ Honestly? Not much. And that's kind of the point.
 - **Runs a dev server** - `npm run dev` spins up Vite's blazing-fast HMR at localhost:5173
 - **Builds for production** - `npm run build` outputs optimized bundles to `/dist`
 - **Shows you a counter button** - Because every React starter needs a button that counts. It's tradition.
+- **Has a live WebUSB demo** - Connect USB devices directly from your browser. No drivers, no backend. Pure web platform magic.
 - **Has dark mode support** - Your eyes will thank you at 2am
 - **Doesn't fight you** - Clean slate, zero opinions, no unnecessary abstractions
 
 It's React 18 + Vite 6. Node 18+. Modern ESM. That's the stack.
+
+### Try the WebUSB Demo
+
+Run `npm run dev` and click the "Connect USB Device" button. Works with:
+- Arduino boards
+- USB serial adapters (FTDI, CH340, etc.)
+- 3D printers
+- CNC machines
+- Pretty much any USB device you have laying around
+
+**Note:** WebUSB only works in Chrome, Edge, and Opera. Firefox and Safari decided to sit this one out.
 
 ## What This Doesn't Do
 
